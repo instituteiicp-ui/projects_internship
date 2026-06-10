@@ -1,768 +1,577 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sachin Ambekar | IICP – Industry Integrated Career Platform</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>30 Projects in 4 Weeks – Professional Starter Kit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.7;
-            color: #2c3e50;
-            background: #f8fafc;
-            scroll-behavior: smooth;
+            background: #0f172a;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #e2e8f0;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            line-height: 1.5;
         }
-
-        a {
-            text-decoration: none;
-            color: inherit;
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 3rem; }
+        .header h1 {
+            font-size: 2.8rem; font-weight: 800; color: #fbbf24;
+            margin-bottom: 0.5rem; letter-spacing: -0.5px;
         }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 0 20px;
+        .header p { font-size: 1.15rem; color: #94a3b8; max-width: 800px; margin: 0 auto 2rem; }
+        .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-bottom: 2.5rem; }
+        .filter-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+            color: #cbd5e1; padding: 0.65rem 1.6rem; border-radius: 30px;
+            font-weight: 600; cursor: pointer; transition: all 0.2s; backdrop-filter: blur(10px); font-size: 0.9rem;
         }
-
-        /* Header / Navigation */
-        header {
-            background: #0b1f3b;
-            color: #fff;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        .filter-btn i { margin-right: 0.4rem; }
+        .filter-btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(251,191,36,0.5); color: #fbbf24; }
+        .filter-btn.active { background: #fbbf24; border-color: #fbbf24; color: #0f172a; font-weight: 700; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.8rem; }
+        .card {
+            background: #1e293b; border: 1px solid #334155; border-radius: 24px;
+            padding: 1.6rem; transition: all 0.25s; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4);
+            display: flex; flex-direction: column;
         }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: auto;
-            padding: 0 20px;
+        .card:hover { border-color: #fbbf24; transform: translateY(-6px); box-shadow: 0 20px 35px -10px rgba(251,191,36,0.25); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .project-id { background: #fbbf24; color: #0f172a; font-weight: 700; padding: 0.2rem 0.9rem; border-radius: 20px; font-size: 0.8rem; }
+        .tech-icons { display: flex; gap: 0.5rem; color: #94a3b8; font-size: 1.1rem; }
+        .card h2 { font-size: 1.4rem; font-weight: 700; color: #f1f5f9; margin-bottom: 0.5rem; }
+        .description { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 0.8rem; flex: 1; }
+        .features-list { list-style: none; font-size: 0.85rem; color: #94a3b8; margin-bottom: 1.2rem; }
+        .features-list li { margin-bottom: 0.3rem; display: flex; align-items: baseline; gap: 0.4rem; }
+        .features-list i { color: #fbbf24; width: 1rem; font-size: 0.8rem; }
+        .btn-show-code {
+            background: transparent; border: 1.5px solid #fbbf24; color: #fbbf24;
+            padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; align-self: flex-start; font-size: 0.9rem; display: inline-flex;
+            align-items: center; gap: 0.4rem; margin-top: auto;
         }
-
-        .logo {
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: 1px;
+        .btn-show-code:hover { background: #fbbf24; color: #0f172a; box-shadow: 0 6px 15px rgba(251,191,36,0.4); }
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(12px);
+            align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem;
         }
-        .logo span {
-            color: #f4b41a;
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #1e293b; border: 1px solid #475569; border-radius: 28px;
+            max-width: 850px; width: 100%; max-height: 85vh; overflow-y: auto;
+            padding: 2rem; box-shadow: 0 30px 50px rgba(0,0,0,0.7); position: relative;
         }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            list-style: none;
+        .close-modal {
+            position: absolute; top: 0.8rem; right: 1.2rem; background: none; border: none;
+            color: #94a3b8; font-size: 2rem; cursor: pointer; transition: 0.2s; line-height: 1;
         }
-        .nav-links a {
-            color: #ddd;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 0.95rem;
+        .close-modal:hover { color: #fbbf24; }
+        .modal-title { font-size: 1.6rem; font-weight: 700; color: #fbbf24; margin-bottom: 1.2rem; }
+        .code-block { background: #0f172a; border-radius: 16px; padding: 1.2rem; overflow-x: auto; margin: 1rem 0; border: 1px solid #334155; }
+        pre { color: #e2e8f0; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; margin: 0; }
+        .copy-btn {
+            background: #fbbf24; border: none; color: #0f172a; font-weight: 700;
+            padding: 0.6rem 1.8rem; border-radius: 30px; cursor: pointer; transition: 0.2s;
+            font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.3rem;
         }
-        .nav-links a:hover {
-            color: #f4b41a;
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: #fff;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #0b1f3b 0%, #1e3a5f 100%);
-            color: white;
-            padding: 80px 0 70px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            left: -50px;
-            width: 300px;
-            height: 300px;
-            background: rgba(244,180,26,0.08);
-            border-radius: 50%;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 40px;
-            max-width: 1000px;
-            margin: auto;
-        }
-        .hero-img img {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #f4b41a;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-        }
-        .hero-text h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-            line-height: 1.2;
-        }
-        .hero-text h1 span {
-            color: #f4b41a;
-        }
-        .hero-text .subtitle {
-            font-size: 1.2rem;
-            font-weight: 300;
-            color: #cfd8e3;
-            margin-bottom: 10px;
-        }
-        .hero-text .tagline {
-            background: rgba(255,255,255,0.1);
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 1px;
-            color: #f4b41a;
-        }
-
-        /* Section Titles */
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-        .section-title h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #0b1f3b;
-            margin-bottom: 10px;
-        }
-        .section-title p {
-            color: #5a6c7d;
-            max-width: 600px;
-            margin: auto;
-            font-size: 1.05rem;
-        }
-        .divider {
-            width: 80px;
-            height: 4px;
-            background: #f4b41a;
-            margin: 12px auto 0;
-            border-radius: 4px;
-        }
-
-        /* About Section */
-        .about {
-            padding: 80px 0;
-            background: #fff;
-        }
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-        .about-text h3 {
-            font-size: 1.8rem;
-            color: #0b1f3b;
-            margin-bottom: 20px;
-        }
-        .about-text p {
-            margin-bottom: 15px;
-            color: #445566;
-        }
-        .experience-block {
-            background: #f1f5f9;
-            padding: 20px;
-            border-left: 5px solid #f4b41a;
-            margin-bottom: 15px;
-            border-radius: 0 8px 8px 0;
-        }
-        .experience-block strong {
-            color: #0b1f3b;
-        }
-
-        /* Services Section */
-        .services {
-            padding: 80px 0;
-            background: #f8fafc;
-        }
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-        }
-        .service-card {
-            background: #fff;
-            border-radius: 16px;
-            padding: 30px 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 1px solid #eef2f6;
-            display: flex;
-            flex-direction: column;
-        }
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
-        }
-        .service-icon {
-            font-size: 2.2rem;
-            color: #f4b41a;
-            margin-bottom: 15px;
-        }
-        .service-card h3 {
-            font-size: 1.4rem;
-            color: #0b1f3b;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-        .service-card ul {
-            list-style: none;
-            margin-top: auto;
-        }
-        .service-card ul li {
-            padding: 8px 0;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 0.95rem;
-            color: #334455;
-            display: flex;
-            align-items: flex-start;
-        }
-        .service-card ul li i {
-            color: #27ae60;
-            margin-right: 10px;
-            margin-top: 5px;
-            font-size: 0.85rem;
-        }
-
-        /* Profile / Credentials */
-        .credentials {
-            background: #0b1f3b;
-            color: white;
-            padding: 50px 0;
-            text-align: center;
-        }
-        .credentials p {
-            font-size: 1.2rem;
-            font-weight: 300;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 80px 0;
-            background: #fff;
-        }
-        .contact-flex {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            align-items: center;
-        }
-        .contact-info {
-            flex: 1;
-        }
-        .contact-info h3 {
-            font-size: 2rem;
-            color: #0b1f3b;
-            margin-bottom: 20px;
-        }
-        .contact-info p {
-            margin-bottom: 25px;
-            color: #5a6c7d;
-        }
-        .contact-detail {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-            font-size: 1.05rem;
-        }
-        .contact-detail i {
-            font-size: 1.3rem;
-            color: #f4b41a;
-        }
-        .contact-form {
-            flex: 1;
-            background: #f8fafc;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        input, textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border 0.3s;
-        }
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #f4b41a;
-            box-shadow: 0 0 0 3px rgba(244,180,26,0.1);
-        }
-        button {
-            background: #0b1f3b;
-            color: white;
-            padding: 14px 30px;
-            border: none;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-            letter-spacing: 0.5px;
-        }
-        button:hover {
-            background: #1e3a5f;
-            transform: scale(1.02);
-        }
-
-        /* Footer */
-        footer {
-            background: #0b1f3b;
-            color: #ccc;
-            padding: 25px 0;
-            text-align: center;
-            font-size: 0.9rem;
-        }
-        footer span {
-            color: #f4b41a;
-            font-weight: 600;
-        }
-
-        /* Back to Top Button */
-        #backToTop {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #f4b41a;
-            color: #0b1f3b;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s, visibility 0.3s;
-            z-index: 999;
-        }
-        #backToTop.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Floating Action Buttons */
-        .floating-widget {
-            position: fixed;
-            bottom: 90px;  /* above the back-to-top button */
-            right: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            z-index: 1000;
-        }
-        .floating-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.4rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-            transition: transform 0.2s ease, box-shadow 0.2s;
-            cursor: pointer;
-        }
-        .floating-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
-        }
-        .whatsapp-btn {
-            background: #25D366;
-        }
-        .call-btn {
-            background: #0b1f3b;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                background: #0b1f3b;
-                width: 100%;
-                padding: 20px;
-                gap: 15px;
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .menu-toggle {
-                display: block;
-            }
-            .hero-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            .hero-text h1 {
-                font-size: 2.2rem;
-            }
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            .contact-flex {
-                flex-direction: column;
-            }
-            .floating-widget {
-                bottom: 80px;
-                right: 20px;
-            }
-            #backToTop {
-                bottom: 20px;
-                right: 20px;
-            }
+        .copy-btn:hover { background: #f59e0b; }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2rem; }
+            .projects-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">IICP – Industry Integrated Career Platform<span>.</span></div>
-            <div class="menu-toggle" id="mobile-menu">
-                <i class="fas fa-bars"></i>
-            </div>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- Hero -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-img">
-                <img src="https://sachinambekar.netlify.app/assets/images/untitled-design-18-940x788.webp" alt="Dr. Sachin Ambekar">
-            </div>
-            <div class="hero-text">
-                <h1>Dr. <span>Sachin Ambekar</span></h1>
-                <p class="subtitle">PhD, MBA (Marketing & HRM) | 20+ Years Experience</p>
-                <p class="tagline"><i class="fas fa-rocket"></i> Founder & Lead Mentor – IICP</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-grid">
-                <div>
-                    <img src="https://sachinambekar.netlify.app/assets/images/untitled-design-18-940x788.webp" alt="Sachin Ambekar" style="width:100%; border-radius:20px; box-shadow:0 15px 30px rgba(0,0,0,0.1);">
-                </div>
-                <div class="about-text">
-                    <h3>Industry‑Integrated Career Expert</h3>
-                    <p>I hold an MBA in Marketing, an MBA in HRM, and a PhD in Management. My journey spans senior corporate roles, academic leadership, and successful entrepreneurship. Today I dedicate myself to bridging the gap between education and employability through <strong>IICP – Industry Integrated Career Platform</strong>.</p>
-                    <div class="experience-block">
-                        <strong><i class="fas fa-building"></i> Corporate HR & Operations (2003‑2011)</strong><br>
-                        Senior management roles in Manufacturing, Service & IT. Expertise in strategic HR, process optimization, and talent development.
-                    </div>
-                    <div class="experience-block">
-                        <strong><i class="fas fa-graduation-cap"></i> Professor & Head Corporate Relations (2011‑2017)</strong><br>
-                        Led industry-academia partnerships, placement cells, and student employability programs at a premier business school.
-                    </div>
-                    <div class="experience-block">
-                        <strong><i class="fas fa-chart-line"></i> Entrepreneur & Business Consultant (2017‑Present)</strong><br>
-                        Founded digital marketing and consulting ventures, serving IT, Food & Service industries. Creator of IICP placement ecosystem.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-title">
-                <h2>Complete Placement Enablement Package</h2>
-                <p>Everything your institute needs to transform students into job‑ready professionals – fully white‑labelled and managed for you.</p>
-                <div class="divider"></div>
-            </div>
-            <div class="service-grid">
-                <!-- Service 1 -->
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <h3>1. Live Training & Mentorship</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Weekly 60‑minute live online placement readiness session for all students</li>
-                        <li><i class="fas fa-check-circle"></i> Interactive doubt‑clearing and Q&A after every session</li>
-                        <li><i class="fas fa-check-circle"></i> Scheduled mock interview workshops (one‑on‑one and panel)</li>
-                        <li><i class="fas fa-check-circle"></i> Group discussion drills on current affairs and industry topics</li>
-                        <li><i class="fas fa-check-circle"></i> Dedicated career guidance and one‑to‑one mentorship access</li>
-                        <li><i class="fas fa-check-circle"></i> Soft‑skills grooming: body language, email etiquette, phone manners</li>
-                    </ul>
-                </div>
-                <!-- Service 2 -->
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-bell"></i></div>
-                    <h3>2. Placement Support & Alerts</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Daily/weekly verified placement alerts posted directly to your WhatsApp group</li>
-                        <li><i class="fas fa-check-circle"></i> Direct company application links – no middlemen, no referral fees</li>
-                        <li><i class="fas fa-check-circle"></i> Step‑by‑step guidance on how to apply and follow up professionally</li>
-                        <li><i class="fas fa-check-circle"></i> Personalised placement query resolution via WhatsApp, email, and phone</li>
-                        <li><i class="fas fa-check-circle"></i> Advance notice of walk‑in drives, off‑campus events, and fresher hiring waves</li>
-                        <li><i class="fas fa-check-circle"></i> Employer‑wise preparation tips shared before key interviews</li>
-                    </ul>
-                </div>
-                <!-- Service 3 -->
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3>3. Student Preparation Portal (Tech Tools Suite)</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> CV & Resume Builder – pre‑designed professional templates, DOC export</li>
-                        <li><i class="fas fa-check-circle"></i> Aptitude Test App – topic‑wise and full‑length mock tests with instant scores</li>
-                        <li><i class="fas fa-check-circle"></i> Self‑Introduction Maker – script generator</li>
-                        <li><i class="fas fa-check-circle"></i> Online Case Study & Technical Problem Solver – curated scenarios with solutions</li>
-                        <li><i class="fas fa-check-circle"></i> Soft‑Skills & Interview Question Bank – 500+ HR and technical questions with model answers</li>
-                        <li><i class="fas fa-check-circle"></i> Personal Dashboard – student login</li>
-                    </ul>
-                </div>
-                <!-- Service 4 -->
-                <div class="service-card">
-                    <div class="service-icon"><i class="fab fa-youtube"></i></div>
-                    <h3>4. Self‑Paced Video Skill Library (YouTube Classroom)</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Curated video playlists embedded directly inside your portal – no external logins</li>
-                        <li><i class="fas fa-check-circle"></i> Professional Digital Presence – step‑by‑step GitHub and LinkedIn account setup</li>
-                        <li><i class="fas fa-check-circle"></i> Technical Interview Prep – programming language Q&A, debugging walkthroughs</li>
-                        <li><i class="fas fa-check-circle"></i> Aptitude & Reasoning – shortcut tricks and solved example videos</li>
-                        <li><i class="fas fa-check-circle"></i> Resume & Cover Letter Mastery – format, keywords, and tailoring guides</li>
-                        <li><i class="fas fa-check-circle"></i> IT Core Concepts – SDLC, database basics, networking for freshers</li>
-                        <li><i class="fas fa-check-circle"></i> Available 24/7, mobile‑friendly; library updated regularly at no extra effort from institute</li>
-                    </ul>
-                </div>
-                <!-- Service 5 -->
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-project-diagram"></i></div>
-                    <h3>5. Live Projects & Certification (Equimedia Solutions)</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Real internal projects assigned from Equimedia Solutions’ own development pipeline</li>
-                        <li><i class="fas fa-check-circle"></i> Structured milestone‑based project cycle: requirements, development, review, final delivery</li>
-                        <li><i class="fas fa-check-circle"></i> Constructive feedback from an experienced industry mentor</li>
-                        <li><i class="fas fa-check-circle"></i> Verifiable Project Completion Certificate issued by a registered firm</li>
-                        <li><i class="fas fa-check-circle"></i> Online certificate verification page with QR code – eliminates fake certificates</li>
-                        <li><i class="fas fa-check-circle"></i> Option to participate in genuine external client micro‑projects for top performers</li>
-                        <li><i class="fas fa-check-circle"></i> Final project showcase featured in the weekly newsletter (opt‑in)</li>
-                    </ul>
-                </div>
-                <!-- Service 6 -->
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-newspaper"></i></div>
-                    <h3>6. Institute‑Branded Weekly Career Newsletter</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Professionally designed PDF, fully white‑labelled with your logo and contact</li>
-                        <li><i class="fas fa-check-circle"></i> Sections: Top Tech Headlines, Skill of the Week, Placement Alerts, Interview Tip, Student Spotlight</li>
-                        <li><i class="fas fa-check-circle"></i> Delivered every week, ready for you to forward to students and parents</li>
-                        <li><i class="fas fa-check-circle"></i> Strengthens your institute’s identity as a proactive placement readiness hub</li>
-                        <li><i class="fas fa-check-circle"></i> Zero effort from your staff – we research, design, and deliver on schedule</li>
-                        <li><i class="fas fa-check-circle"></i> One issue can be co‑branded as a “Parent Edition” for admission marketing</li>
-                    </ul>
-                </div>
-                <!-- Service 7 -->
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-tools"></i></div>
-                    <h3>7. Institute Admin & Management Tools</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Dedicated Admin Panel – secure login with password‑protected ID generation for students</li>
-                        <li><i class="fas fa-check-circle"></i> Batch‑wise student enrollment</li>
-                        <li><i class="fas fa-check-circle"></i> Student Attendance Report</li>
-                        <li><i class="fas fa-check-circle"></i> Project/completion certificates issuance</li>
-                        <li><i class="fas fa-check-circle"></i> Monthly Placement Readiness Analytics Report</li>
-                        <li><i class="fas fa-check-circle"></i> Attendance tracking for live sessions and dashboard usage statistics</li>
-                        <li><i class="fas fa-check-circle"></i> All data exportable for your internal reviews and accreditation needs</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Credentials / Trust bar -->
-    <div class="credentials">
-        <div class="container">
-            <p><i class="fas fa-award"></i> Founded & Mentored by Dr. Sachin Ambekar | 20+ Years Industry & Academic Excellence | Powered by Equimedia Solutions</p>
+<div class="container">
+    <div class="header">
+        <h1>🚀 30 Projects in 4 Weeks</h1>
+        <p>A complete professional starter kit for placement training. Each project includes detailed features and ready-to-use code snippets. Choose your track and build your portfolio.</p>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all"><i class="fas fa-th-large"></i> All</button>
+            <button class="filter-btn" data-filter="frontend"><i class="fas fa-globe"></i> Frontend (1–10)</button>
+            <button class="filter-btn" data-filter="python"><i class="fab fa-python"></i> Python (11–20)</button>
+            <button class="filter-btn" data-filter="fullstack"><i class="fas fa-server"></i> Full‑Stack (21–30)</button>
         </div>
     </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+</div>
 
-    <!-- Contact -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2>Let’s Transform Your Placement Cell</h2>
-                <p>Get a free consultation and discover how IICP can become your institute’s most powerful student magnet.</p>
-                <div class="divider"></div>
-            </div>
-            <div class="contact-flex">
-                <div class="contact-info">
-                    <h3>Reach Out Directly</h3>
-                    <p>I personally respond to every query. Let’s discuss how we can tailor the placement enablement program for your students.</p>
-                    <div class="contact-detail">
-                        <i class="fas fa-envelope"></i>
-                        <span>sachinambekar@outlook.com</span>
-                    </div>
-                    <div class="contact-detail">
-                        <i class="fas fa-phone-alt"></i>
-                        <span>+91 9284157202</span>
-                    </div>
-                    <div class="contact-detail">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Pune, Maharashtra, India</span>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" id="formName" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="formEmail" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" id="formMobile" placeholder="Mobile Number">
-                        </div>
-                        <div class="form-group">
-                            <textarea id="formMessage" rows="4" placeholder="Your Message"></textarea>
-                        </div>
-                        <button type="submit"><i class="fas fa-paper-plane"></i> Send via WhatsApp</button>
-                    </form>
-                </div>
-            </div>
+<div class="modal" id="codeModal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="code-block">
+            <pre><code id="modalCode"></code></pre>
         </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 <span>IICP – Industry Integrated Career Platform</span>. All rights reserved. | Designed by Sachin Ambekar</p>
-        </div>
-    </footer>
-
-    <!-- Floating Action Buttons -->
-    <div class="floating-widget">
-        <a href="https://wa.me/919284157202?text=Hello%20Dr.%20Sachin%20Ambekar%2C%20I%20would%20like%20to%20know%20more%20about%20IICP%20services." target="_blank" class="floating-btn whatsapp-btn" title="Chat on WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-        <a href="tel:+919284157202" class="floating-btn call-btn" title="Call Now">
-            <i class="fas fa-phone-alt"></i>
-        </a>
+        <button class="copy-btn" id="copyCodeBtn"><i class="far fa-copy"></i> Copy Code</button>
     </div>
+</div>
 
-    <!-- Back to Top Button -->
-    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+<script>
+(function() {
+    const projects = [
+        { id:1, title:"Personal Portfolio", tech:"HTML, CSS, JS", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js"], desc:"A stunning responsive portfolio to showcase your work.", features:["Hero section with CTA","Projects gallery","Contact form validation","Smooth scroll & animations"], code:`<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><!-- Navbar --></header>
+  <section id="hero"><h1>Hello, I'm [Name]</h1></section>
+  <section id="about"><!-- About me --></section>
+  <section id="projects"><!-- Project cards --></section>
+  <section id="contact"><!-- Form --></section>
+  <script src="script.js"><\/script>
+</body>
+</html>` },
+        { id:2, title:"Interactive Quiz App", tech:"HTML, CSS, JS", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js"], desc:"Timed quiz with scoreboard and high scores.", features:["Multiple choice questions","Countdown timer","LocalStorage high scores","Restart functionality"], code:`<!-- quiz.html -->
+<div id="quiz">
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <p id="timer">Time: 30s</p>
+  <p>Score: <span id="score">0</span></p>
+</div>
+<script>
+  const questions = [ { q: "What is 2+2?", opts: ["3","4","5"], ans: 1 } ];
+  // Load question, check answer, update timer
+<\/script>` },
+        { id:3, title:"Weather Dashboard", tech:"HTML, CSS, JS, API", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js","fas fa-cloud-sun"], desc:"Real-time weather with forecast and geolocation.", features:["Search by city","Current conditions & icons","5-day forecast","Use device GPS"], code:`<!-- index.html -->
+<input id="city" placeholder="City name">
+<button onclick="getWeather()">Search</button>
+<div id="weather"></div>
+<script>
+  const apiKey = 'YOUR_KEY';
+  async function getWeather() {
+    const city = document.getElementById('city').value;
+    const res = await fetch(\`https://api.openweathermap.org/data/2.5/weather?q=\${city}&appid=\${apiKey}&units=metric\`);
+    const data = await res.json();
+    // display temp, humidity, icon
+  }
+<\/script>` },
+        { id:4, title:"Expense Tracker", tech:"HTML, CSS, JS, LocalStorage", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js"], desc:"Track income/expenses with category filter and chart.", features:["Add income/expense","Category filter","Balance & pie chart","Data saved in browser"], code:`<!-- index.html -->
+<form id="form">
+  <input id="desc" placeholder="Description">
+  <input id="amount" type="number" placeholder="Amount">
+  <select id="type"><option>+ Income</option><option>- Expense</option></select>
+  <button>Add</button>
+</form>
+<ul id="list"></ul>
+<div>Balance: <span id="balance">0</span></div>
+<script>
+  // Store in localStorage, render, calculate
+<\/script>` },
+        { id:5, title:"Recipe Finder", tech:"HTML, CSS, JS, MealDB API", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js","fas fa-utensils"], desc:"Search recipes, view ingredients, and save favorites.", features:["Search by meal name","Recipe card with image","Ingredient modal","Favorites (LocalStorage)"], code:`<!-- index.html -->
+<input id="search" placeholder="Search recipe...">
+<div id="recipes"></div>
+<script>
+  async function search() {
+    const q = document.getElementById('search').value;
+    const res = await fetch(\`https://www.themealdb.com/api/json/v1/1/search.php?s=\${q}\`);
+    const data = await res.json();
+    // render meals
+  }
+<\/script>` },
+        { id:6, title:"Memory Card Game", tech:"HTML, CSS, JS", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js"], desc:"Classic flip-and-match game with moves counter.", features:["Card flip animation","Moves & timer","Difficulty levels","Restart"], code:`<!-- index.html -->
+<div class="board" id="board"></div>
+<p>Moves: <span id="moves">0</span> | Time: <span id="time">0</span>s</p>
+<script>
+  const emojis = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
+  // duplicate, shuffle, create cards, handle match
+<\/script>` },
+        { id:7, title:"Advanced To-Do List", tech:"HTML, CSS, JS, Drag & Drop", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js"], desc:"Drag-and-drop task manager with priorities.", features:["Add/edit/delete tasks","Drag to reorder","Due dates","Priority colors"], code:`<!-- index.html -->
+<input id="taskInput" placeholder="New task...">
+<button id="addBtn">Add</button>
+<ul id="taskList" ondragover="allowDrop(event)" ondrop="drop(event)"></ul>
+<script>
+  // CRUD, drag events, localStorage persistence
+<\/script>` },
+        { id:8, title:"E-commerce Product Page", tech:"HTML, CSS, JS", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js"], desc:"Product gallery, size/color selector, cart sidebar.", features:["Image gallery","Variant selector","Add to cart with quantity","Cart total update"], code:`<!-- product.html -->
+<div class="product">
+  <img id="mainImg" src="product.jpg">
+  <div class="thumbnails">...</div>
+  <h2>Product Name</h2>
+  <select id="size"><option>S</option><option>M</option><option>L</option></select>
+  <button onclick="addToCart()">Add to Cart</button>
+</div>
+<div id="cart"><!-- items --></div>` },
+        { id:9, title:"GitHub Profile Viewer", tech:"HTML, CSS, JS, GitHub API", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-js","fab fa-github"], desc:"Search any GitHub user and see repositories.", features:["Profile card with avatar","Repo list with stars","Commit activity chart","Dark/light mode"], code:`<!-- index.html -->
+<input id="username" placeholder="GitHub username">
+<button onclick="fetchProfile()">Search</button>
+<div id="profile"></div>
+<script>
+  async function fetchProfile() {
+    const user = document.getElementById('username').value;
+    const res = await fetch(\`https://api.github.com/users/\${user}\`);
+    const data = await res.json();
+    // show avatar, bio, repos
+  }
+<\/script>` },
+        { id:10, title:"Startup Landing Page", tech:"HTML, CSS (Bootstrap)", category:"frontend", icons:["fab fa-html5","fab fa-css3-alt","fab fa-bootstrap"], desc:"Modern landing page with hero, pricing, and testimonials.", features:["Responsive navbar","Hero with CTA","Feature cards","Pricing table","Testimonial carousel"], code:`<!-- index.html (Bootstrap CDN) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<nav class="navbar navbar-expand-lg"><!-- brand, links --></nav>
+<header class="bg-primary text-white text-center py-5"><h1>Startup</h1></header>
+<section class="features">...</section>
+<section class="pricing">...</section>
+<footer>...</footer>` },
+        { id:11, title:"File Organiser", tech:"Python (os, shutil)", category:"python", icons:["fab fa-python"], desc:"Automatically sort files into folders by type.", features:["Scan downloads folder","Move images/docs/archives","Create folders if missing","Log moved files"], code:`# file_organiser.py
+import os, shutil
 
-    <script>
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('mobile-menu');
-        const navLinks = document.getElementById('nav-links');
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+DOWNLOADS = "C:/Users/YourName/Downloads"
+folders = {
+    "Images": [".jpg", ".png", ".gif"],
+    "Documents": [".pdf", ".docx", ".txt"],
+    "Archives": [".zip", ".rar"]
+}
+for file in os.listdir(DOWNLOADS):
+    ext = os.path.splitext(file)[1].lower()
+    for folder, exts in folders.items():
+        if ext in exts:
+            src = os.path.join(DOWNLOADS, file)
+            dest = os.path.join(DOWNLOADS, folder, file)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.move(src, dest)
+            print(f"Moved {file} -> {folder}")
+            break` },
+        { id:12, title:"Job Scraper", tech:"Python, BeautifulSoup", category:"python", icons:["fab fa-python"], desc:"Scrape job listings and export to CSV.", features:["Fetch job cards","Extract title/link","Filter by keyword","Save to CSV"], code:`# job_scraper.py
+import requests
+from bs4 import BeautifulSoup
+import csv
+
+URL = "https://example-jobs.com/python"
+soup = BeautifulSoup(requests.get(URL).text, 'html.parser')
+jobs = []
+for card in soup.select('.job-card'):
+    title = card.find('h2').text.strip()
+    link = card.find('a')['href']
+    jobs.append([title, link])
+
+with open('jobs.csv', 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(["Title", "Link"])
+    writer.writerows(jobs)
+print("Done")` },
+        { id:13, title:"PDF Toolkit", tech:"Python, PyPDF2", category:"python", icons:["fab fa-python"], desc:"Merge, split, rotate and watermark PDFs.", features:["Merge multiple PDFs","Split by page ranges","Add watermark","Simple CLI interface"], code:`# pdf_toolkit.py
+from PyPDF2 import PdfMerger, PdfReader, PdfWriter
+
+def merge(pdf_list, output):
+    merger = PdfMerger()
+    for pdf in pdf_list: merger.append(pdf)
+    merger.write(output); merger.close()
+
+def split(pdf_path):
+    reader = PdfReader(pdf_path)
+    for i, page in enumerate(reader.pages):
+        writer = PdfWriter(); writer.add_page(page)
+        with open(f"page_{i+1}.pdf", "wb") as f: writer.write(f)` },
+        { id:14, title:"Password Manager", tech:"Python (secrets, json)", category:"python", icons:["fab fa-python"], desc:"Generate strong passwords and store them securely.", features:["Random password generation","Encrypted JSON storage","Master password","Copy to clipboard"], code:`# password_manager.py
+import secrets, string, json, getpass
+
+def generate(length=16):
+    chars = string.ascii_letters + string.digits + "!@#$%"
+    return ''.join(secrets.choice(chars) for _ in range(length))
+
+def save(service, user, pwd):
+    vault = {}
+    try:
+        with open("vault.json") as f: vault = json.load(f)
+    except: pass
+    vault[service] = {"user":user, "pass":pwd}
+    with open("vault.json","w") as f: json.dump(vault, f)` },
+        { id:15, title:"Contact Book (CLI)", tech:"Python, SQLite", category:"python", icons:["fab fa-python"], desc:"Manage contacts with SQLite and colorful CLI.", features:["Add/search/delete contacts","SQLite database","Export to CSV","Colorama styling"], code:`# contact_book.py
+import sqlite3
+conn = sqlite3.connect('contacts.db')
+c = conn.cursor()
+c.execute('''CREATE TABLE IF NOT EXISTS contacts
+             (id INTEGER PRIMARY KEY, name TEXT, phone TEXT, email TEXT)''')
+def add(name, phone, email):
+    c.execute("INSERT INTO contacts VALUES (NULL,?,?,?)", (name,phone,email))
+    conn.commit()
+# CLI loop using input()` },
+        { id:16, title:"Alarm Clock", tech:"Python, pygame, datetime", category:"python", icons:["fab fa-python"], desc:"Set alarm with sound, snooze, and basic GUI.", features:["Set multiple alarms","Play sound","Snooze function","Tkinter UI"], code:`# alarm_clock.py
+import datetime, time, pygame
+
+def play_sound(file="alarm.mp3"):
+    pygame.mixer.init()
+    pygame.mixer.music.load(file)
+    pygame.mixer.music.play()
+
+alarm = input("Set alarm (HH:MM): ")
+while True:
+    if datetime.datetime.now().strftime("%H:%M") == alarm:
+        print("Wake up!")
+        play_sound()
+        break
+    time.sleep(10)` },
+        { id:17, title:"Currency Converter", tech:"Python, requests, API", category:"python", icons:["fab fa-python"], desc:"Live currency conversion with historical chart.", features:["Fetch live rates","Convert between any pair","Plot historical trends","Simple Flask UI optional"], code:`# currency_converter.py
+import requests
+
+API_KEY = "your_key"
+url = f"http://api.exchangeratesapi.io/v1/latest?access_key={API_KEY}"
+rates = requests.get(url).json()['rates']
+
+def convert(amount, from_cur, to_cur):
+    return amount * rates[to_cur] / rates[from_cur]
+
+print(convert(100, 'USD', 'INR'))` },
+        { id:18, title:"Text Adventure Game", tech:"Python", category:"python", icons:["fab fa-python"], desc:"Explore rooms, collect items, fight enemies.", features:["Room navigation","Inventory system","Battle mechanics","Save/load game"], code:`# adventure.py
+rooms = {
+    'hall': {'desc': 'Dark hallway.', 'exits': {'north': 'kitchen'}},
+    'kitchen': {'desc': 'Messy kitchen.', 'exits': {'south': 'hall'}}
+}
+current = 'hall'
+while True:
+    print(rooms[current]['desc'])
+    cmd = input("> ").lower()
+    if cmd in rooms[current]['exits']:
+        current = rooms[current]['exits'][cmd]
+    elif cmd == 'quit': break` },
+        { id:19, title:"Image Batch Downloader", tech:"Python, requests, BeautifulSoup", category:"python", icons:["fab fa-python"], desc:"Download all images from a webpage at once.", features:["Extract img tags","Handle relative URLs","Multithreaded downloads","Progress bar"], code:`# image_downloader.py
+import requests, os
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
+
+url = "https://example.com/gallery"
+soup = BeautifulSoup(requests.get(url).text, 'html.parser')
+os.makedirs("images", exist_ok=True)
+for img in soup.find_all("img"):
+    src = urljoin(url, img.get("src"))
+    with open(os.path.join("images", src.split("/")[-1]), 'wb') as f:
+        f.write(requests.get(src).content)` },
+        { id:20, title:"Data Dashboard Script", tech:"Python, pandas, matplotlib", category:"python", icons:["fab fa-python"], desc:"Analyze CSV and generate report with charts.", features:["Load CSV data","Clean & summarize","Bar/line/pie charts","Export PDF report"], code:`# dashboard.py
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('sales.csv')
+df['Revenue'].plot(kind='bar')
+plt.title('Revenue by Month')
+plt.savefig('chart.png')` },
+        { id:21, title:"Blog with Auth", tech:"Flask, SQLAlchemy, SQLite", category:"fullstack", icons:["fab fa-python","fas fa-database"], desc:"Full blog platform with user registration and posts.", features:["User login/register","Create/edit/delete posts","Comment system","Rich text editor"], code:`# app.py
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager, UserMixin
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blog.db'
+app.config['SECRET_KEY'] = 'secret'
+db = SQLAlchemy(app)
+login_manager = LoginManager(app)
+
+class User(UserMixin, db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True)
+
+class Post(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100))
+    content = db.Column(db.Text)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+
+if __name__ == '__main__':
+    db.create_all()
+    app.run(debug=True)` },
+        { id:22, title:"Student Management System", tech:"Django, SQLite", category:"fullstack", icons:["fab fa-python","fas fa-database"], desc:"Manage students, courses, and attendance.", features:["Student CRUD","Enroll in courses","Attendance tracking","Admin dashboard"], code:`# models.py (Django)
+from django.db import models
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+
+class Course(models.Model):
+    title = models.CharField(max_length=100)
+    students = models.ManyToManyField(Student, through='Enrollment')
+
+class Enrollment(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    date = models.DateField(auto_now_add=True)` },
+        { id:23, title:"Online Polling App", tech:"Flask, Chart.js, SQLite", category:"fullstack", icons:["fab fa-python","fas fa-chart-bar"], desc:"Create polls and see real-time results.", features:["Create poll with options","Vote & prevent duplicates","Live bar chart","Shareable links"], code:`# app.py
+from flask import Flask, render_template
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///polls.db'
+db = SQLAlchemy(app)
+
+class Poll(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    question = db.Column(db.String(200))
+    options = db.relationship('Option', backref='poll')
+
+class Option(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    text = db.Column(db.String(100))
+    votes = db.Column(db.Integer, default=0)
+    poll_id = db.Column(db.Integer, db.ForeignKey('poll.id'))` },
+        { id:24, title:"URL Shortener", tech:"Flask, SQLite", category:"fullstack", icons:["fab fa-python","fas fa-link"], desc:"Shorten long URLs with custom aliases and analytics.", features:["Generate short code","Custom alias support","Click counter","QR code generation"], code:`# app.py
+from flask import Flask, redirect, request
+import string, random
+
+app = Flask(__name__)
+urls = {}
+
+@app.route('/', methods=['GET','POST'])
+def home():
+    if request.method == 'POST':
+        long = request.form['url']
+        short = ''.join(random.choices(string.ascii_letters+string.digits, k=6))
+        urls[short] = long
+        return f'Short: /{short}'
+    return '<form method="post"><input name="url"><button>Shorten</button></form>'
+
+@app.route('/<short>')
+def go(short):
+    return redirect(urls.get(short, '/'))` },
+        { id:25, title:"Notes App with Tags", tech:"Flask, SQLite, Markdown", category:"fullstack", icons:["fab fa-python","fas fa-tags"], desc:"Personal notes with tagging, search, and pinning.", features:["User auth","Create/edit notes","Tag filtering","Search","Pin important notes"], code:`# app.py
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///notes.db'
+db = SQLAlchemy(app)
+
+class Note(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100))
+    content = db.Column(db.Text)
+    pinned = db.Column(db.Boolean, default=False)
+    tags = db.relationship('Tag', secondary='note_tags')` },
+        { id:26, title:"Mini E-commerce Cart", tech:"Flask, SQLite, Stripe test", category:"fullstack", icons:["fab fa-python","fas fa-shopping-cart"], desc:"Product listing, cart, and mock checkout.", features:["Product cards","Session cart","Quantity update","Checkout form","Order summary"], code:`# app.py
+from flask import Flask, session, redirect
+
+app = Flask(__name__)
+app.secret_key = 'secret'
+
+products = [{'id':1,'name':'T-shirt','price':19.99},{'id':2,'name':'Mug','price':9.99}]
+
+@app.route('/add/<int:id>')
+def add(id):
+    cart = session.get('cart', [])
+    cart.append(id)
+    session['cart'] = cart
+    return redirect('/')` },
+        { id:27, title:"Event Scheduler", tech:"Django, FullCalendar JS", category:"fullstack", icons:["fab fa-python","far fa-calendar-alt"], desc:"Personal calendar with events and reminders.", features:["Create/edit events","Calendar view (FullCalendar)","Email reminders","Recurring events"], code:`# models.py (Django)
+from django.db import models
+from django.contrib.auth.models import User
+
+class Event(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    start = models.DateTimeField()
+    end = models.DateTimeField()
+    recurring = models.BooleanField(default=False)` },
+        { id:28, title:"Real-time Chat", tech:"Flask-SocketIO, JS", category:"fullstack", icons:["fab fa-python","fas fa-comments"], desc:"Simple chat room with real-time messages.", features:["Join room","Send messages","Typing indicator","Multiple rooms"], code:`# app.py
+from flask import Flask, render_template
+from flask_socketio import SocketIO, send
+
+app = Flask(__name__)
+socketio = SocketIO(app)
+
+@app.route('/')
+def index():
+    return render_template('chat.html')
+
+@socketio.on('message')
+def handle(msg):
+    send(msg, broadcast=True)
+
+if __name__ == '__main__':
+    socketio.run(app)` },
+        { id:29, title:"Movie Recommender", tech:"Flask, pandas, scikit-learn", category:"fullstack", icons:["fab fa-python","fas fa-film"], desc:"Content-based movie recommendation engine.", features:["Load MovieLens dataset","TF-IDF on genres","Similarity scores","TMDB poster integration"], code:`# recommender.py
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import linear_kernel
+
+movies = pd.read_csv('movies.csv')
+tfidf = TfidfVectorizer(stop_words='english')
+matrix = tfidf.fit_transform(movies['genres'])
+cosine_sim = linear_kernel(matrix, matrix)
+
+def recommend(title):
+    idx = movies[movies['title']==title].index[0]
+    scores = list(enumerate(cosine_sim[idx]))
+    scores = sorted(scores, key=lambda x: x[1], reverse=True)[1:6]
+    return [movies['title'].iloc[i[0]] for i in scores]` },
+        { id:30, title:"Fitness Tracker", tech:"Django, Chart.js", category:"fullstack", icons:["fab fa-python","fas fa-heartbeat"], desc:"Log workouts and visualize progress.", features:["Log exercises & calories","Daily/weekly summaries","Goal setting","Progress charts"], code:`# models.py (Django)
+from django.db import models
+from django.contrib.auth.models import User
+
+class Workout(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    date = models.DateField()
+    exercise = models.CharField(max_length=100)
+    duration = models.IntegerField()  # min
+    calories = models.IntegerField()` }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    function renderCards(filter = 'all') {
+        grid.innerHTML = '';
+        const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+        filtered.forEach(proj => {
+            const techIconsHTML = proj.icons.map(ic => `<i class="${ic}"></i>`).join('');
+            const featuresHTML = proj.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('');
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="project-id">#${proj.id}</span>
+                    <div class="tech-icons">${techIconsHTML}</div>
+                </div>
+                <h2>${proj.title}</h2>
+                <p class="description">${proj.desc}</p>
+                <ul class="features-list">${featuresHTML}</ul>
+                <button class="btn-show-code" data-id="${proj.id}"><i class="fas fa-code"></i> Show Starter Code</button>
+            `;
+            grid.appendChild(card);
         });
 
-        // Smooth scrolling for nav links
-        document.querySelectorAll('.nav-links a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                    navLinks.classList.remove('active'); // close mobile menu
-                }
+        document.querySelectorAll('.btn-show-code').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                const project = projects.find(p => p.id === id);
+                openModal(project);
             });
         });
+    }
 
-        // Back to Top button
-        const backToTop = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 500) {
-                backToTop.classList.add('show');
-            } else {
-                backToTop.classList.remove('show');
-            }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCards(btn.dataset.filter);
         });
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const modal = document.getElementById('codeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCode = document.getElementById('modalCode');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const copyBtn = document.getElementById('copyCodeBtn');
+
+    function openModal(project) {
+        modalTitle.innerHTML = `<i class="fas fa-laptop-code"></i> ${project.title} — Starter Code`;
+        modalCode.textContent = project.code;
+        modal.classList.add('active');
+    }
+    function closeModal() { modal.classList.remove('active'); }
+    closeBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(modalCode.textContent).then(() => {
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => { copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy Code'; }, 2000);
         });
+    });
 
-        // Form submit: open WhatsApp with message
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            // Get values
-            const name = document.getElementById('formName').value.trim();
-            const email = document.getElementById('formEmail').value.trim();
-            const mobile = document.getElementById('formMobile').value.trim();
-            const message = document.getElementById('formMessage').value.trim();
-
-            // Build WhatsApp message
-            let waMessage = `Hello Dr. Sachin Ambekar,%0A%0A`;
-            waMessage += `Name: ${encodeURIComponent(name)}%0A`;
-            waMessage += `Email: ${encodeURIComponent(email)}%0A`;
-            if (mobile) waMessage += `Mobile: ${encodeURIComponent(mobile)}%0A`;
-            if (message) waMessage += `Message: ${encodeURIComponent(message)}%0A`;
-            waMessage += `%0AI'm interested in IICP services.`;
-
-            // Open WhatsApp
-            const waNumber = '919284157202';
-            const waURL = `https://wa.me/${waNumber}?text=${waMessage}`;
-            window.open(waURL, '_blank');
-
-            // Optional: reset form after short delay
-            setTimeout(() => {
-                this.reset();
-            }, 1000);
-        });
-    </script>
+    renderCards('all');
+})();
+</script>
 </body>
 </html>
-
